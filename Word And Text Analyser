@@ -1,0 +1,137 @@
+//Word and Text Analyser.
+/*•	Count characters, words, vowels, and consonants.
+•	Identify the longest word in the sentence.
+•	Check whether a given word or sentence is a palindrome, ignoring spaces and letter case where appropriate.
+•	Handle empty input and spaces correctly.
+*/
+
+#include <stdio.h>
+#include <string.h>
+char s[102];
+void vocon_freq(char c[], int *cv,int *ccon)
+{
+    int i=0;
+    while(c[i]!='\0')
+    {
+            if ((c[i] >= 'a' && c[i] <= 'z') || (c[i] >= 'A' && c[i] <= 'Z'))
+            {
+                if(c[i]=='a'||c[i]=='e'||c[i]=='i'||c[i]=='o'||c[i]=='u'||c[i]=='A'||c[i]=='E'||c[i]=='I'||c[i]=='O'||c[i]=='U')
+                (*cv)++;
+                else
+                (*ccon)++;
+            }
+        i++;
+    }
+}
+void longw(char c[],char word[],int *maxlen)
+{
+    int k=0,i=0;
+    char wrd[100]="";
+    *maxlen=0;
+    word[0]='\0';
+    while(c[i]!='\0')
+    {
+        if(c[i]!=' ')
+        {
+            wrd[k++]=c[i];
+        }
+        else
+        {
+            wrd[k]='\0';
+            if(k> *maxlen)
+            {
+                *maxlen=k;
+                strcpy(word, wrd);
+            }
+            k=0;
+        }
+        i++;
+    }
+}
+void chcc_freq(char c[],int *cc,int *cw)
+{
+    int i=0;
+    while(c[i]!='\0')
+    {
+        if(c[i]!=' ')
+        {
+            (*cc)++;
+        }
+        else
+        {
+            (*cw)++;
+        }
+        i++;
+    }
+}
+char lower(char ch)
+{
+    if (ch >= 'A' && ch <= 'Z')
+    return ch + 32;
+    return ch;
+}
+int palinchk(char c[])
+{
+    int len=strlen(c);
+    int k=len-1, j=0;
+    while(j<k)
+    {
+        if(c[j]==' ')
+        {
+            j++;
+            continue;
+        }
+        if(c[k]==' ')
+        {
+            k--;
+            continue;
+        }
+        if(lower(c[j])!=lower(c[k]))
+        {
+            return 0;
+        }
+        j++;
+        k--;
+    }
+    return 1;
+}
+void display()
+{
+    char word[100];
+    int len=0,ccon=0,cv=0,cc=0,cw=0;
+    chcc_freq(s,&cc,&cw);
+    printf("Character Count: %d\n",cc);
+    printf("Word Count: %d\n",cw);
+    vocon_freq(s,&cv,&ccon);
+    printf("Vowel Count: %d\n",cv);
+    printf("Consonant Count: %d\n",ccon);
+    longw(s,word,&len);
+    printf("Longest word is %s with length %d.\n",word,len);
+    if(palinchk(s))
+    printf("The word/sentence is palindrome.");
+    else
+    printf("The word/sentence is not palindrome.");
+}
+int main()
+{
+    printf("Enter a word or a sentence: ");
+    fgets(s,100,stdin);
+    int l = strlen(s);
+    if (l > 0 && s[l-1] == '\n')     // remove newline FIRST
+    {
+        s[l-1] = '\0';
+        l--;
+    }
+    s[l]=' ';
+    s[l+1]='\0';
+    if (l == 0)
+    {
+        printf("Empty input.\n");
+        return 0;
+    }
+    printf("The String: %s\n",s);
+    printf("Press ENTER to view analysis\n");
+    if(getchar())
+    display();
+    return 0;
+}
